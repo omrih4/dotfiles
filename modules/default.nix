@@ -2,9 +2,8 @@
   inputs,
   pkgs,
   ...
-}: let
-  fluxer = import ./fluxer.nix {inherit pkgs;};
-in {
+}
+{
   imports = [
     ./desktop.nix
     ./shell.nix
@@ -15,7 +14,7 @@ in {
   ];
 
   home.packages = with pkgs; [
-    inputs.helium.packages.x86_64-linux.default
+    inputs.helium-browser.packages.x86_64-linux.helium
 
     gh
     mongodb-compass
@@ -23,19 +22,14 @@ in {
 
     vesktop
 
-    blockbench
-
     zoom-us
     moonlight-qt
 
     qbittorrent
 
-    fluxer
+    fluxer-bin
 
     kdePackages.kdenlive
-    davinci-resolve
-
-    stremio-linux-shell
 
     tidal-hifi
   ];

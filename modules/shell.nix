@@ -18,12 +18,6 @@
       lt = "${pkgs.eza}/bin/eza --tree";
       lla = "${pkgs.eza}/bin/eza -la";
     };
-    profileExtra = ''
-      if [ -z "$DISPLAY" ] && [ "$XDG_VTNR" -eq 1 ]; then
-        start-hyprland
-      fi
-    '';
-    bashrcExtra = ''export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/gcr/ssh"'';
   };
   programs.kitty = {
     enable = true;

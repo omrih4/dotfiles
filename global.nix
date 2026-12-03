@@ -85,22 +85,10 @@
 
   services.flatpak.enable = true;
 
-  programs.dconf.enable = true;
-
-  programs.seahorse.enable = true;
-  services.gnome.gnome-keyring.enable = true;
-  services.gnome.gcr-ssh-agent.enable = true;
-
   services.tailscale.enable = true;
 
-  programs.hyprland = {
-    enable = true;
-    xwayland.enable = true;
-  };
-
-  programs.thunar.enable = true;
-  programs.xfconf.enable = true;
-  services.gvfs.enable = true;
+  services.desktopManager.plasma6.enable = true;
+  services.displayManager.plasma-login-manager.enable = true;
 
   programs.steam = {
     enable = true;
@@ -177,5 +165,5 @@
     "nix-command"
     "flakes"
   ];
-  system.stateVersion = "25.11"; # Did you read the comment?
+  system.stateVersion = "26.11"; # Did you read the comment?
 }

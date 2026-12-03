@@ -21,7 +21,7 @@ if [ ! -b "$device" ]; then
 fi
 
 echo "Installing nixosConfigurations.$host to $device (this erases the disk)"
-exec nix run 'github:nix-community/disko/v1.13.0#disko-install' -- \
+exec nix --extra-experimental-features "nix-command flakes" run 'github:nix-community/disko/v1.13.0#disko-install' -- \
   --flake "$repo#$host" \
   --disk main "$device" \
   --write-efi-boot-entries
