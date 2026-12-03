@@ -28,25 +28,6 @@
   ];
   boot.extraModulePackages = [pkgs.linuxPackages.v4l2loopback];
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/bd03d209-9d07-42eb-8d85-a65de364f24b";
-    fsType = "ext4";
-  };
-
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/1A39-607F";
-    fsType = "vfat";
-    options = [
-      "fmask=0022"
-      "dmask=0022"
-    ];
-  };
-
-  fileSystems."/mnt/hdd" = {
-    device = "/dev/disk/by-uuid/0258AEB158AEA341";
-    fsType = "ntfs";
-  };
-
   swapDevices = [];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";

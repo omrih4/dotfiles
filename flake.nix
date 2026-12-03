@@ -30,6 +30,10 @@
       url = "github:NotAShelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    disko = {
+      url = "github:nix-community/disko/v1.13.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -42,6 +46,8 @@
     nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
       modules = [
         ./hosts/laptop/configuration.nix
+        inputs.disko.nixosModules.disko
+        catppuccin.nixosModules.catppuccin
         home-manager.nixosModules.home-manager
         {
           home-manager = {
@@ -63,6 +69,8 @@
     nixosConfigurations.pc = nixpkgs.lib.nixosSystem {
       modules = [
         ./hosts/pc/configuration.nix
+        inputs.disko.nixosModules.disko
+        catppuccin.nixosModules.catppuccin
         home-manager.nixosModules.home-manager
         {
           home-manager = {

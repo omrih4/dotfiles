@@ -19,6 +19,8 @@
     })
   ];
 
+  catppuccin.limine.enable = true;
+
   boot = {
     plymouth = {
       enable = true;
@@ -32,17 +34,15 @@
       "systemd.show_status=auto"
     ];
     loader = {
-      systemd-boot.enable = true;
+      limine = {
+        enable = true;
+        efiSupport = true;
+        biosSupport = false;
+        style.interface.branding = "";
+      };
       efi.canTouchEfiVariables = true;
     };
   };
-
-  swapDevices = [
-    {
-      device = "/var/lib/swapfile";
-      size = 8 * 1024;
-    }
-  ];
 
   services.locate.enable = true;
 

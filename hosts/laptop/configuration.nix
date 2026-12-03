@@ -7,6 +7,7 @@
   imports = [
     ./hardware-configuration.nix
     ../../global.nix
+    ../disk.nix
   ];
 
   networking.hostName = "laptop";
