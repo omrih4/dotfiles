@@ -14,7 +14,7 @@
   ];
 
   home.packages = with pkgs; [
-    inputs.helium-browser.packages.x86_64-linux.helium
+    inputs.helium.packages.x86_64-linux.helium
 
     gh
     mongodb-compass

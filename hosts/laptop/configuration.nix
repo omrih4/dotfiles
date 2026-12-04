@@ -13,7 +13,7 @@
   networking.hostName = "laptop";
 
   services.xserver.videoDrivers = [
-    "modesettings"
+    "modesetting"
     "nvidia"
   ];
   hardware = {
