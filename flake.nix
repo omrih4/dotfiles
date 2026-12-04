@@ -33,51 +33,34 @@
     catppuccin,
     nvf,
     ...
-  } @ inputs: {
-    nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
-      modules = [
-        ./hosts/laptop/configuration.nix
-        inputs.disko.nixosModules.disko
-        catppuccin.nixosModules.catppuccin
-        home-manager.nixosModules.home-manager
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            users.omrih = {
-              imports = [
-                ./home.nix
-                nvf.homeManagerModules.default
-                catppuccin.homeModules.catppuccin
-              ];
+  } @ inputs: let
+    mkHost = hostname:
+      nixpkgs.lib.nixosSystem {
+        modules = [
+          ./hosts/${hostname}/configuration.nix
+          inputs.disko.nixosModules.disko
+          catppuccin.nixosModules.catppuccin
+          home-manager.nixosModules.home-manager
+          {
+            home-manager = {
+              useGlobalPkgs = true;
+              useUserPackages = true;
+              users.omrih = {
+                imports = [
+                  ./home.nix
+                  nvf.homeManagerModules.default
+                  catppuccin.homeModules.catppuccin
+                ];
+              };
+              extraSpecialArgs = {inherit inputs;};
             };
-            extraSpecialArgs = {inherit inputs;};
-          };
-        }
-      ];
-    };
-
-    nixosConfigurations.pc = nixpkgs.lib.nixosSystem {
-      modules = [
-        ./hosts/pc/configuration.nix
-        inputs.disko.nixosModules.disko
-        catppuccin.nixosModules.catppuccin
-        home-manager.nixosModules.home-manager
-        {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            users.omrih = {
-              imports = [
-                ./home.nix
-                nvf.homeManagerModules.default
-                catppuccin.homeModules.catppuccin
-              ];
-            };
-            extraSpecialArgs = {inherit inputs;};
-          };
-        }
-      ];
+          }
+        ];
+      };
+  in {
+    nixosConfigurations = {
+      laptop = mkHost "laptop";
+      pc = mkHost "pc";
     };
   };
 }

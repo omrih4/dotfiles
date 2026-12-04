@@ -1,7 +1,6 @@
 {
   disko.devices.disk.main = {
-    # set by --disk in the command
-    device = "/dev/disk/by-id/REPLACE-ME";
+    device = "/dev/nvme0n1";
     type = "disk";
     content = {
       type = "gpt";
