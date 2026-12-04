@@ -2,8 +2,7 @@
   inputs,
   pkgs,
   ...
-}
-{
+}: {
   imports = [
     ./desktop.nix
     ./shell.nix
