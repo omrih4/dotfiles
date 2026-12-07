@@ -19,7 +19,10 @@
     mongodb-compass
     jetbrains.idea
 
-    vesktop
+    (discord.override {
+      withOpenASAR = true; # complementary
+      withVencord = true;
+    })
 
     zoom-us
     moonlight-qt
@@ -31,5 +34,9 @@
     kdePackages.kdenlive
 
     tidal-hifi
+
+    opencode
+
+    bitwarden-desktop
   ];
 }

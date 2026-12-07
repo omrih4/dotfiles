@@ -43,12 +43,9 @@
 
     osu-lazer-bin
 
-    (heroic.override {
-      extraPkgs = pkgs':
-        with pkgs'; [
-          gamemode
-        ];
-    })
+    epic-games-launcher
     dolphin-emu
+
+    umu-launcher
   ];
 }

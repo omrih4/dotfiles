@@ -25,6 +25,17 @@
       url = "github:nix-community/disko/v1.13.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    nixos-eac = {
+      url = "github:jaxxen-dev/nixos-eac";
+    };
+    lanzaboote = {
+      url = "github:nix-community/lanzaboote/v1.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
@@ -32,6 +43,7 @@
     home-manager,
     catppuccin,
     nvf,
+    sops-nix,
     ...
   } @ inputs: let
     mkHost = hostname:
@@ -39,6 +51,9 @@
         modules = [
           ./hosts/${hostname}/configuration.nix
           inputs.disko.nixosModules.disko
+          sops-nix.nixosModules.sops
+          inputs.nixos-eac.nixosModules.default
+          inputs.lanzaboote.nixosModules.lanzaboote
           catppuccin.nixosModules.catppuccin
           home-manager.nixosModules.home-manager
           {

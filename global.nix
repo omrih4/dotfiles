@@ -8,9 +8,6 @@
     substituters = ["https://nix-gaming.cachix.org" "https://nvf.cachix.org"];
     trusted-public-keys = ["nix-gaming.cachix.org-1:nbjlureqMbRAxR1gJ/f3hxemL9svXaZF/Ees8vCUUs4=" "nvf.cachix.org-1:GMQWiUhZ6ux9D5CvFFMwnc2nFrUHTeGaXRlVBXo+naI="];
   };
-  nix.package = pkgs.lixPackageSets.stable.lix;
-
-  catppuccin.limine.enable = true;
 
   boot = {
     plymouth = {
@@ -23,14 +20,19 @@
       "systemd.show_status=auto"
     ];
     loader = {
-      limine = {
-        enable = true;
-        efiSupport = true;
-        biosSupport = false;
-        style.interface.branding = "";
-      };
       efi.canTouchEfiVariables = true;
     };
+    lanzaboote = {
+      enable = true;
+      pkiBundle = "/var/lib/sbctl";
+      autoGenerateKeys.enable = true;
+      autoEnrollKeys.enable = true;
+    };
+  };
+  eac = {
+    enable = true;
+    autoEnrollKeys.enable = true;
+    default = true;
   };
 
   services.locate.enable = true;
@@ -50,6 +52,20 @@
   services.udev.extraRules = ''KERNEL=="hidraw*", SUBSYSTEM=="hidraw", MODE="0660", GROUP="users", TAG+="uaccess", TAG+="udev-acl"'';
 
   services.usbmuxd.enable = true;
+
+  programs.ssh = {
+    startAgent = true;
+    enableAskPassword = true;
+  };
+
+  sops.defaultSopsFile = ./secrets/secrets.yaml;
+  sops.defaultSopsFormat = "yaml";
+
+  sops.age.keyFile = "/home/omrih/.config/sops/age/keys.txt";
+
+  environment.variables = {
+    SSH_ASKPASS_REQUIRE = "prefer";
+  };
 
   virtualisation.libvirtd = {
     enable = true;
@@ -88,6 +104,11 @@
   };
   programs.gamemode.enable = true;
 
+  programs.gpu-screen-recorder = {
+    enable = true;
+    ui.enable = true;
+  };
+
   services.libinput.enable = true;
   users.users.omrih = {
     isNormalUser = true;
@@ -102,6 +123,7 @@
   };
 
   nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.nvidia.acceptLicense = true;
 
   programs.firefox.enable = true;
 
