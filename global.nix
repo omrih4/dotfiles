@@ -29,11 +29,14 @@
       autoEnrollKeys.enable = true;
     };
   };
+
   eac = {
     enable = true;
     autoEnrollKeys.enable = true;
     default = true;
   };
+
+  services.btrfs.autoScrub.enable = true;
 
   services.locate.enable = true;
 
