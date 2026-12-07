@@ -11,6 +11,7 @@
       utility = {
         sleuth.enable = true;
       };
+      autopairs.nvim-autopairs.enable = true;
       git.enable = true;
     };
   };
