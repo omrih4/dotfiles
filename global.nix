@@ -33,7 +33,6 @@
   eac = {
     enable = true;
     autoEnrollKeys.enable = true;
-    default = true;
   };
 
   services.btrfs.autoScrub.enable = true;
@@ -103,6 +102,7 @@
     protontricks.enable = true;
     extraCompatPackages = with pkgs; [
       proton-ge-bin
+      proton-cachyos-bin
     ];
   };
   programs.gamemode.enable = true;

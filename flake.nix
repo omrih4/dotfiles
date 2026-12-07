@@ -63,7 +63,7 @@
               users.omrih = {
                 imports = [
                   ./home.nix
-                  nvf.homeManagerModules.default
+                  nvf.homeModules.default
                   catppuccin.homeModules.catppuccin
                 ];
               };
